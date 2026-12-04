@@ -7,3 +7,7 @@ third-party chess engine, board image, piece set or online service.
 
 The only borrowed work is the PeSTO piece-square tables by Ronald Friederich,
 which are acknowledged in the README.
+
+Nucleus is not made for real games against people. Using an engine in rated
+games, tournaments or on any account is cheating, and the author does not
+support it: the project plays offline, on its own board.
