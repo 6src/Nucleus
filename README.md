@@ -188,22 +188,22 @@ search techniques are the standard ones described in the
 
 > [!CAUTION]
 > **Nucleus must never be used in a real game against a person.** Not in rated
-games, not in tournaments, not on any account, for any reason.
+> games, not in tournaments, not on any account, for any reason.
 >
 > - It is a **research project**: it plays on the board in this repository,
-offline, against itself or against you.
+>   offline, against itself or against you.
 > - Using an engine to play rated games for you is **cheating**. It ruins the
-game for the people playing fair, and it breaks the rules of every online chess
-service.
+>   game for the people playing fair, and it breaks the rules of every online
+>   chess service.
 > - **I do not support it, I condemn it, and I take no responsibility** for
-anyone who tries.
+>   anyone who tries.
 >
 > This repository contains no hook into any website, no tooling to read someone
-else's game and no way to play an account. It is a page with a board, and it
-will stay that way.
+> else's game and no way to play an account. It is a page with a board, and it
+> will stay that way.
 >
 > **If I find out that Nucleus is being used to cheat, the project goes private
-for good.**
+> for good.**
 
 ### Do not contact me for:
 
