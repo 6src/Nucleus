@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Board position to search to best move to arrows, then back to the board">
+  <rect width="1200" height="300" fill="#0b0e15"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="40" y="52" fill="#e8eef7" font-size="21" font-weight="600">Nucleus pipeline</text>
+    <text x="40" y="78" fill="#8494ad" font-size="14">one engine, one board, no engine binary</text>
+
+    <g>
+      <rect x="40" y="112" width="250" height="86" rx="14" fill="#101620" stroke="#2a3446" stroke-width="1.5"/>
+      <text x="165" y="146" fill="#e8eef7" font-size="15" font-weight="600" text-anchor="middle">Board position</text>
+      <text x="165" y="170" fill="#8494ad" font-size="12.5" text-anchor="middle">FEN and side to move</text>
+    </g>
+
+    <g>
+      <rect x="330" y="112" width="250" height="86" rx="14" fill="#0f2019" stroke="#3ff0a8" stroke-width="1.6"/>
+      <text x="455" y="146" fill="#3ff0a8" font-size="15" font-weight="600" text-anchor="middle">Alpha-beta search</text>
+      <text x="455" y="170" fill="#8494ad" font-size="12.5" text-anchor="middle">PVS, TT, quiescence</text>
+    </g>
+
+    <g>
+      <rect x="620" y="112" width="250" height="86" rx="14" fill="#101620" stroke="#2a3446" stroke-width="1.5"/>
+      <text x="745" y="146" fill="#e8eef7" font-size="15" font-weight="600" text-anchor="middle">Best move</text>
+      <text x="745" y="170" fill="#8494ad" font-size="12.5" text-anchor="middle">plus the alternative</text>
+    </g>
+
+    <g>
+      <rect x="910" y="112" width="250" height="86" rx="14" fill="#101620" stroke="#ffb020" stroke-width="1.6"/>
+      <text x="1035" y="146" fill="#ffb020" font-size="15" font-weight="600" text-anchor="middle">Arrows</text>
+      <text x="1035" y="170" fill="#8494ad" font-size="12.5" text-anchor="middle">green and amber, on the board</text>
+    </g>
+
+    <g stroke="#3a475d" stroke-width="2" fill="none">
+      <path d="M290 155 H324" marker-end="url(#a)"/>
+      <path d="M580 155 H614" marker-end="url(#a)"/>
+      <path d="M870 155 H904" marker-end="url(#a)"/>
+      <path d="M1035 198 V236 H165 V198" marker-end="url(#a)" stroke-dasharray="6 6"/>
+    </g>
+    <text x="600" y="258" fill="#8494ad" font-size="12.5" text-anchor="middle">the board asks again after every move</text>
+
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3a475d"/>
+      </marker>
+    </defs>
+  </g>
+</svg>

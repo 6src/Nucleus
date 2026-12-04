@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nucleus</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+    <header>
+        <h1>Nucleus</h1>
+        <p>A chess engine in plain JavaScript, playing on the board below. Click a piece to
+            move, the engine replies and draws its best move in green and the alternative in amber.</p>
+    </header>
+
+    <section class="stage">
+        <div class="board-wrap">
+            <div id="board" class="board"></div>
+            <svg id="arrows" class="arrows" viewBox="0 0 8 8" aria-hidden="true">
+                <defs>
+                    <marker id="head" viewBox="0 0 3 3" refX="1.5" refY="1.5" markerUnits="strokeWidth"
+                            markerWidth="2.6" markerHeight="2.6" orient="auto">
+                        <path d="M0,0 L3,1.5 L0,3 z" fill="context-stroke"></path>
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+
+        <aside class="panel">
+            <div class="evalrow">
+                <span id="evalChip">+0.00</span>
+                <div class="bar"><i id="evalWhite" style="width:50%"></i><b></b></div>
+            </div>
+
+            <label>Think time
+                <select id="think">
+                    <option value="700">0.7 s</option>
+                    <option value="1500">1.5 s</option>
+                    <option value="3000" selected>3 s</option>
+                    <option value="6000">6 s</option>
+                    <option value="12000">12 s</option>
+                </select>
+            </label>
+
+            <label>Engine plays
+                <select id="side">
+                    <option value="black" selected>Black</option>
+                    <option value="white">White</option>
+                    <option value="both">Both sides</option>
+                    <option value="off">Off</option>
+                </select>
+            </label>
+
+            <label class="check">Show move arrows
+                <input type="checkbox" id="showArrows" checked>
+            </label>
+
+            <div class="buttons">
+                <button id="undo" type="button">Undo</button>
+                <button id="flip" type="button">Flip</button>
+                <button id="newGame" type="button">New game</button>
+            </div>
+
+            <dl class="stats">
+                <div><dt>Best move</dt><dd id="best">–</dd></div>
+                <div><dt>Alternative</dt><dd id="alt">–</dd></div>
+                <div><dt>Depth</dt><dd id="depth">–</dd></div>
+                <div><dt>Nodes</dt><dd id="nodes">–</dd></div>
+                <div><dt>Speed</dt><dd id="nps">–</dd></div>
+                <div><dt>Time</dt><dd id="time">–</dd></div>
+            </dl>
+
+            <p id="status">White to move</p>
+        </aside>
+    </section>
+
+    <footer>Nucleus 0.1 · Apache 2.0 · the engine, the board and the interface are all in this folder.</footer>
+</main>
+
+<script src="js/engine.js"></script>
+<script src="js/view.js"></script>
+<script src="js/arrows.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>

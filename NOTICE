@@ -1,0 +1,9 @@
+Nucleus
+Copyright 2026 6src
+
+This is an independent personal project. The engine, the board and the interface
+are written from scratch for this repository: it does not include or link any
+third-party chess engine, board image, piece set or online service.
+
+The only borrowed work is the PeSTO piece-square tables by Ronald Friederich,
+which are acknowledged in the README.
