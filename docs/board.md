@@ -38,6 +38,11 @@ memory, one deepening step per macrotask.
 alternative, the score in centipawns and as a string (`+0.16`, `M3`), the depth,
 the nodes, the speed and the elapsed time.
 
+The estimated Elo next to the depth is a rule of thumb, `1000 + 95` per ply
+above four, clamped to 800–2900. It moves while the search deepens, so it is a
+reading of the depth the engine actually reached and not a rating of the
+program.
+
 A running search is cancelled by increasing a token: the loop checks it after
 every depth, so a new game or a second click never draws a stale answer.
 

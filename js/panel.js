@@ -12,6 +12,7 @@ window.NucleusPanel = (function () {
         best: el('best'),
         alt: el('alt'),
         depth: el('depth'),
+        elo: el('elo'),
         nodes: el('nodes'),
         speed: el('nps'),
         time: el('time'),
@@ -26,9 +27,19 @@ window.NucleusPanel = (function () {
         field.bar.style.width = Math.max(4, Math.min(96, width)) + '%';
     }
 
+    // A rule of thumb from the depth reached, not a measured rating. The base is
+    // 1000 Elo at depth 4 and every extra ply adds 95, clamped to 800-2900 so a
+    // short search cannot advertise a number the engine never showed.
+    function estimate(depth) {
+        if (!depth) return '–';
+        const elo = Math.round(1000 + 95 * (depth - 4));
+        return '≈ ' + Math.max(800, Math.min(2900, elo));
+    }
+
     // One deepening step: only the counters that move during a search.
     function progress(info) {
         field.depth.textContent = 'd' + info.depth;
+        field.elo.textContent = estimate(info.depth);
         field.nodes.textContent = info.nodes.toLocaleString('en-US');
         field.speed.textContent = Math.round(info.nps / 1000) + 'k n/s';
     }
@@ -38,6 +49,7 @@ window.NucleusPanel = (function () {
         field.best.textContent = res.uci || '–';
         field.alt.textContent = res.goodUci || '–';
         field.depth.textContent = res.depth ? 'd' + res.depth : '–';
+        field.elo.textContent = estimate(res.depth);
         field.nodes.textContent = res.nodes ? res.nodes.toLocaleString('en-US') : '–';
         field.speed.textContent = res.nps ? Math.round(res.nps / 1000) + 'k n/s' : '–';
         field.time.textContent = res.time != null ? res.time + ' ms' : '–';
@@ -49,6 +61,7 @@ window.NucleusPanel = (function () {
         field.best.textContent = '–';
         field.alt.textContent = '–';
         field.depth.textContent = '–';
+        field.elo.textContent = '–';
         field.nodes.textContent = '–';
         field.speed.textContent = '–';
         field.time.textContent = '–';

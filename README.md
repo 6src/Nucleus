@@ -142,6 +142,11 @@ Over 14 test positions at 2.5 s the average was around d12. In a background tab
 the browser throttles the timers and the search stops early, which is a lot
 weaker.
 
+The panel shows an **estimated Elo** next to the depth: 1000 at depth 4 plus 95
+for every extra ply, clamped to 800–2900. It is a rule of thumb read off the
+depth reached, not a measured rating: the engine has never been through a
+rating list.
+
 ## Documentation
 
 | Guide | Contents |
