@@ -20,6 +20,7 @@
     const arrowsEl = document.getElementById('arrows');
     const wrapEl = document.querySelector('.board-wrap');
     const thinkSel = document.getElementById('think');
+    const eloSel = document.getElementById('engineElo');
     const sideSel = document.getElementById('side');
     const showArrows = document.getElementById('showArrows');
 
@@ -31,6 +32,22 @@
     let token = 0;
 
     const sideToMove = () => (fen.split(' ')[1] === 'b' ? 'b' : 'w');
+
+    // A rating limit is a depth cap plus the width of the list the move is drawn
+    // from, `top: 0` meaning any legal move. It is a way to play against a weaker
+    // opponent, not a calibrated rating: the numbers are labels on a ladder.
+    const LEVELS = {
+        1000: { depth: 1, top: 0 },
+        1200: { depth: 2, top: 8 },
+        1400: { depth: 3, top: 5 },
+        1600: { depth: 4, top: 3 },
+        1800: { depth: 5, top: 2 },
+        2000: { depth: 6, top: 1 },
+        2200: { depth: 9, top: 1 },
+        2400: { depth: 0, top: 1 },
+    };
+
+    const level = () => LEVELS[Number(eloSel.value)] || LEVELS[2400];
 
     function legalMoves() {
         rules.setFen(fen);
@@ -115,11 +132,30 @@
         return new Promise(resolve => setTimeout(resolve, 0));
     }
 
+    // The move the engine actually plays at this level: the best one at 2400+, a
+    // weighted draw from the top few (or from every legal move) below that.
+    function chooseMove(res, cap) {
+        if (cap.top <= 1) return res.uci;
+        const lines = (res.lines || []).map(l => l.uci).filter(Boolean);
+        const pool = (cap.top === 0 || lines.length < 2)
+            ? legalMoves()
+            : lines.slice(0, cap.top);
+        if (!pool.length) return res.uci;
+        const weights = pool.map((_, i) => Math.max(1, pool.length - i));
+        let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
+        for (let i = 0; i < pool.length; i++) {
+            roll -= weights[i];
+            if (roll <= 0) return pool[i];
+        }
+        return pool[pool.length - 1];
+    }
+
     async function analyse() {
         const my = ++token;
         const over = result();
         if (over) { NucleusPanel.status(over); return; }
 
+        const cap = level();
         search.beginSearch(fen, Number(thinkSel.value) || 3000, true);
         NucleusPanel.status('Searching…');
 
@@ -127,7 +163,10 @@
         let guard = 0;
         do {
             step = search.iterate(true);
-            if (step.info) NucleusPanel.progress(step.info);
+            if (step.info) {
+                NucleusPanel.progress(step.info);
+                if (cap.depth && step.info.depth >= cap.depth) break;
+            }
             if (step.done || ++guard > 400) break;
             await tick();
         } while (my === token);
@@ -139,15 +178,18 @@
         NucleusPanel.result(res);
         if (showArrows.checked) NucleusArrows.draw(arrowsEl, res.uci, res.goodUci, flipped);
 
-        const line = res.goodUci ? `${sideToMove() === 'w' ? 'White' : 'Black'} to move · alternative in amber`
-            : `${sideToMove() === 'w' ? 'White' : 'Black'} to move`;
+        const limited = cap.depth || cap.top !== 1;
+        const who = sideToMove() === 'w' ? 'White' : 'Black';
+        let line = res.goodUci ? `${who} to move · alternative in amber` : `${who} to move`;
+        if (limited) line += ` · playing at ${eloSel.value}`;
         NucleusPanel.status(line);
 
         const plays = sideSel.value;
         const mine = sideToMove() === 'w' ? 'white' : 'black';
         if (plays !== 'off' && (plays === 'both' || plays === mine)) {
+            const move = chooseMove(res, cap);
             const before = token;
-            setTimeout(() => { if (token === before) play(res.uci); }, 320);
+            setTimeout(() => { if (token === before) play(move); }, 320);
         }
     }
 
@@ -181,6 +223,7 @@
     }
 
     thinkSel.addEventListener('change', () => { token++; analyse(); });
+    eloSel.addEventListener('change', () => { token++; analyse(); });
     sideSel.addEventListener('change', () => { token++; analyse(); });
     showArrows.addEventListener('change', () => { if (showArrows.checked) analyse(); else NucleusArrows.clear(arrowsEl); });
     document.getElementById('flip').addEventListener('click', () => { flipped = !flipped; draw(); });

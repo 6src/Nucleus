@@ -46,6 +46,20 @@ program.
 A running search is cancelled by increasing a token: the loop checks it after
 every depth, so a new game or a second click never draws a stale answer.
 
+## Strength limit
+
+`Engine Elo` is a depth cap plus a choice width. Every level in `LEVELS` names
+the depth the search stops at and how many moves the engine may pick from:
+2400+ searches the whole budget and plays the best move, 1800 stops at depth 5
+and draws between the two best, 1000 stops at depth 1 and picks any legal move.
+The draw is weighted towards the front of the list, so the best move at that
+depth is still the most likely one.
+
+Because an early stop leaves the multi-PV pass unfinished, `collect()` may
+return a single line; in that case the pool falls back to every legal move. The
+arrows keep showing what the search found, which at a low level is rarely what
+the engine decides to play.
+
 ## Auto play
 
 `Engine plays` set to a colour makes the page play that side: once a search

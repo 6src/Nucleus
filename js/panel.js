@@ -12,7 +12,7 @@ window.NucleusPanel = (function () {
         best: el('best'),
         alt: el('alt'),
         depth: el('depth'),
-        elo: el('elo'),
+        estElo: el('estElo'),
         nodes: el('nodes'),
         speed: el('nps'),
         time: el('time'),
@@ -39,7 +39,7 @@ window.NucleusPanel = (function () {
     // One deepening step: only the counters that move during a search.
     function progress(info) {
         field.depth.textContent = 'd' + info.depth;
-        field.elo.textContent = estimate(info.depth);
+        field.estElo.textContent = estimate(info.depth);
         field.nodes.textContent = info.nodes.toLocaleString('en-US');
         field.speed.textContent = Math.round(info.nps / 1000) + 'k n/s';
     }
@@ -49,7 +49,7 @@ window.NucleusPanel = (function () {
         field.best.textContent = res.uci || '–';
         field.alt.textContent = res.goodUci || '–';
         field.depth.textContent = res.depth ? 'd' + res.depth : '–';
-        field.elo.textContent = estimate(res.depth);
+        field.estElo.textContent = estimate(res.depth);
         field.nodes.textContent = res.nodes ? res.nodes.toLocaleString('en-US') : '–';
         field.speed.textContent = res.nps ? Math.round(res.nps / 1000) + 'k n/s' : '–';
         field.time.textContent = res.time != null ? res.time + ' ms' : '–';
@@ -61,7 +61,7 @@ window.NucleusPanel = (function () {
         field.best.textContent = '–';
         field.alt.textContent = '–';
         field.depth.textContent = '–';
-        field.elo.textContent = '–';
+        field.estElo.textContent = '–';
         field.nodes.textContent = '–';
         field.speed.textContent = '–';
         field.time.textContent = '–';

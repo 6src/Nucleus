@@ -119,6 +119,7 @@ If you prefer a local server, `python -m http.server` in the folder and open
 | Click a piece | Shows a dot on every legal destination |
 | Show move arrows | Green for the best move, amber for the alternative |
 | Think time | 0.7 s, 1.5 s, 3 s, 6 s or 12 s of search |
+| Engine Elo | 1000 to 2400+: caps the depth and the moves it may choose from |
 | Engine plays | Black, white, both sides or off |
 | Undo | Takes back your move and the engine's reply |
 | Flip | Turns the board around |
@@ -146,6 +147,12 @@ The panel shows an **estimated Elo** next to the depth: 1000 at depth 4 plus 95
 for every extra ply, clamped to 800–2900. It is a rule of thumb read off the
 depth reached, not a measured rating: the engine has never been through a
 rating list.
+
+**Engine Elo** is the other direction: a way to make the engine play weaker.
+`2400+` is the full search and always the best move; below that the search
+stops at a fixed depth and the move is drawn from the top few lines (or from
+every legal move at 1000). The numbers are rungs on a ladder, not calibrated
+ratings.
 
 ## Documentation
 
